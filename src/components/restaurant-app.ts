@@ -64,6 +64,7 @@ export class RestaurantApp extends LitElement {
       background-color: white;
       text-align: center;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
 
     .location-card:hover {
@@ -135,11 +136,16 @@ export class RestaurantApp extends LitElement {
     }
   }
 
+  private navigateToLocation(locationName: string) {
+    // Navigate to the location page using URL navigation
+    window.location.href = `/location/${locationName}`;
+  }
+
   render() {
     return html`
       <div class="container">
-        <h1>Restaurant Locations</h1>
-        <div class="subtitle">Choose your location to explore our menu</div>
+        <h1>Restaurant</h1>
+        <div class="subtitle">Locations</div>
         
         ${this.loading 
           ? html`<div class="loading">Loading locations...</div>`
@@ -147,16 +153,8 @@ export class RestaurantApp extends LitElement {
             ? html`
               <div class="locations-grid">
                 ${this.locations.map(location => html`
-                  <div class="location-card">
+                  <div class="location-card" @click=${() => this.navigateToLocation(location.location.toLowerCase())}>
                     <div class="location-name">${location.location}</div>
-                    <div class="location-links">
-                      <a href="${location.urls.selfUrl}" class="location-link" target="_blank">
-                        Location Info
-                      </a>
-                      <a href="${location.urls.menuUrl}" class="location-link" target="_blank">
-                        View Menu
-                      </a>
-                    </div>
                   </div>
                 `)}
               </div>

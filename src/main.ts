@@ -1,1 +1,1 @@
-import './components/restaurant-app.ts';
+import './components/app-router.ts';

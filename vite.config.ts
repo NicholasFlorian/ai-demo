@@ -20,5 +20,7 @@ export default defineConfig({
         secure: false
       }
     }
-  }
+  },
+  // Enable SPA routing fallback
+  appType: 'spa'
 })
