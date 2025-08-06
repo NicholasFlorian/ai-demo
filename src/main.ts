@@ -1,1 +1,1 @@
-import './components/hello-world.ts';
+import './components/restaurant-app.ts';
